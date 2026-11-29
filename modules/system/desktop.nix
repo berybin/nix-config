@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.modules.nixos.system-desktop = {
+  flake.modules.nixos.system-desktop = { pkgs, ... }: {
     imports = [ self.modules.nixos.system-core ];
 
     boot.plymouth.enable = true;
@@ -15,5 +15,9 @@
       alsa.support32Bit = true;
       pulse.enable = true;
     };
+
+    environment.systemPackages = with pkgs; [
+      pavucontrol
+    ];
   };
 }
